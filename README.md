@@ -27,7 +27,6 @@ A Next.js application that integrates Devin AI with GitHub Issues, allowing you 
 - **Database**: Prisma + SQLite
 - **APIs**: GitHub REST API, Devin API v1
 
-## Getting Started
 
 ### Prerequisites
 
