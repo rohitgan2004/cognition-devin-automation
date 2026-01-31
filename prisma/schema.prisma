@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model RepoIssue {
+  id              String   @id @default(cuid())
+  owner           String
+  repo            String
+  issueNumber     Int
+  title           String
+  body            String?
+  url             String
+  state           String   @default("open")
+  updatedAt       DateTime
+  labelsJson      String   @default("[]")
+
+  // Triage session info
+  triageSessionId String?  @unique
+  triageStatus    String?
+  triageJson      String?
+  confidence      Float?
+
+  // Fix session info  
+  fixSessionId    String?  @unique
+  fixStatus       String?
+  fixJson         String?
+  prUrl           String?
+
+  // Metadata
+  createdAt       DateTime @default(now())
+  lastSyncedAt    DateTime @default(now())
+
+  @@unique([owner, repo, issueNumber])
+  @@index([owner, repo])
+}
